@@ -1,0 +1,8 @@
+npm i
+composer run dev
+
+php artisan make:controller HomeController
+
+php artisan make:migration add_category_id_to_customers_table --table=customers
+
+php artisan make:migration create_categories_table --create=categories

@@ -39,20 +39,21 @@ class CustomerController extends Controller
             'category_id' => ['nullable', 'integer', 'exists:categories,id'],
         ]);
 
-        $query = Customer::with('category:id,name')->latest();
+        // $query = Customer::with('category:id,name')->latest();
 
-        if ($search = ($filters['search'] ?? null)) {
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%");
-            });
-        }
+        // if ($search = ($filters['search'] ?? null)) {
+        //     $query->where(function ($q) use ($search) {
+        //         $q->where('name', 'like', "%{$search}%")
+        //             ->orWhere('email', 'like', "%{$search}%");
+        //     });
+        // }
 
-        if ($categoryId = ($filters['category_id'] ?? null)) {
-            $query->where('category_id', $categoryId);
-        }
+        // if ($categoryId = ($filters['category_id'] ?? null)) {
+        //     $query->where('category_id', $categoryId);
+        // }
 
-        $customers = $query->get();
+        // $customers = $query->get();
+        $customers = $this->customerService->all($filters);
         $categories = Category::orderBy('name')->get();
 
         return view('customers.index', compact('customers', 'categories'));
@@ -85,7 +86,8 @@ class CustomerController extends Controller
      */
     public function show(string $id)
     {
-        $customer = Customer::with('category')->findOrFail($id);
+        // $customer = Customer::with('category')->findOrFail($id);
+        $customer = $this->customerService->find($id);
 
         return view('customers.detail', compact('customer'));
     }
@@ -95,7 +97,9 @@ class CustomerController extends Controller
      */
     public function edit(string $id)
     {
-        $customer = Customer::findOrFail($id);
+        // $customer = Customer::findOrFail($id);
+
+        $customer = $this->customerService->find($id);
         $categories = Category::orderBy('name')->get();
 
         return view('customers.edit', compact('customer', 'categories'));
@@ -106,7 +110,8 @@ class CustomerController extends Controller
      */
     public function update(UpdateCustomerRequest $request, string $id)
     {
-        $customer = Customer::findOrFail($id);
+        // $customer = Customer::findOrFail($id);
+        $customer = $this->customerService->find($id);
 
         // $customer->update($request->validated());
         $this->customerService->update($customer, $request->validated());
@@ -121,9 +126,10 @@ class CustomerController extends Controller
      */
     public function destroy(string $id)
     {
-        $customer = Customer::findOrFail($id);
+        // $customer = Customer::findOrFail($id);
         // $customer->delete();
 
+        $customer = $this->customerService->find($id);
         $this->customerService->delete($customer);
 
         return redirect()
@@ -133,18 +139,22 @@ class CustomerController extends Controller
 
     public function trash()
     {
-        $customers = Customer::onlyTrashed()
-            ->with('category:id,name')
-            ->latest('deleted_at')
-            ->get();
+        // $customers = Customer::onlyTrashed()
+        //     ->with('category:id,name')
+        //     ->latest('deleted_at')
+        //     ->get();
+
+        $customers = $this->customerService->trashed();
 
         return view('customers.trash', compact('customers'));
     }
 
     public function restore(string $id)
     {
-        $customer = Customer::onlyTrashed()->findOrFail($id);
+        // $customer = Customer::onlyTrashed()->findOrFail($id);
         // $customer->restore();
+
+        $customer = $this->customerService->findTrashed($id);
         $this->customerService->restore($customer);
 
         return redirect()

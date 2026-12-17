@@ -3,29 +3,54 @@
 namespace App\Services;
 
 use App\Models\Customer;
+use App\Repositories\CustomerRepositoryInterface;
+use Illuminate\Database\Eloquent\Collection;
 
 class CustomerService
 {
 
+    public function __construct(
+        private CustomerRepositoryInterface $customers
+    ) {}
+
+    // Di dalam class:
+    public function all(array $filters): Collection
+    {
+        return $this->customers->all($filters);
+    }
+
+    public function trashed(): Collection
+    {
+        return $this->customers->trashed();
+    }
+
+    public function find(string $id): Customer
+    {
+        return $this->customers->find($id);
+    }
+
+    public function findTrashed(string $id): Customer
+    {
+        return $this->customers->findTrashed($id);
+    }
+
     public function create(array $data): Customer
     {
-        return Customer::create($data);
+        return $this->customers->create($data);
     }
 
     public function update(Customer $customer, array $data): Customer
     {
-        $customer->update($data);
-
-        return $customer;
+        return $this->customers->update($customer, $data);
     }
 
     public function delete(Customer $customer): void
     {
-        $customer->delete();
+        $this->customers->delete($customer);
     }
 
     public function restore(Customer $customer): void
     {
-        $customer->restore();
+        $this->customers->restore($customer);
     }
 }

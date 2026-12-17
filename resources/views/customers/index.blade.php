@@ -8,6 +8,35 @@
 </head>
 <body>
    <h1>Customer page</h1>
+
+   <a href="{{ route('customers.create') }}">Add Customer</a>
+
+   <form method="GET" action="{{ route('customers.index') }}">
+    <input
+        type="text"
+        name="search"
+        value="{{ request('search') }}"
+        placeholder="Cari nama atau email"
+    >
+
+    <select name="category_id">
+        <option value="">Semua kategori</option>
+        @foreach ($categories as $category)
+            <option value="{{ $category->id }}"
+                @selected((string) request('category_id') === (string) $category->id)>
+                {{ $category->name }}
+            </option>
+        @endforeach
+    </select>
+
+    <button type="submit">Cari</button>
+    <a href="{{ route('customers.index') }}">Reset</a>
+</form>
+
+   @if (session('success'))
+      <p>{{ session('success') }}</p>
+   @endif
+
    <table>
       <tr>
          <th>ID</th>
@@ -15,17 +44,30 @@
          <th>Address</th>
          <th>Category</th>
          <th>Detail</th>
+         <th>Action</th>
       </tr>
       @forelse ($customers as $customer )
       <tr>
-         <td>{{ $customer->id }}</td>
+         <td>{{ $loop->iteration }}</td>
          <td>{{ $customer['name'] }}</td>
-         <td>{{ $customer->address s}}</td>
+         <td>{{ $customer->address}}</td>
          <td>{{ $customer['category']['name'] }}</td>
-         <td> <a href="{{ route('customers.show', $customer->id) }}">
+         <td> 
+            <a href="{{ route('customers.show', $customer->id) }}">
             Detail
-         </a>
-      </td>
+            </a>
+         </td>
+         <td style="display: flex; gap:10px">
+            <a href="{{ route('customers.edit', ['id' => $customer->id]) }}">
+               Edit
+            </a>
+
+            <form method="POST" action="{{ route('customers.destroy', ['id' => $customer->id]) }}">
+               @csrf
+               @method('DELETE')
+               <button type="submit"> Delete </button>
+            </form>
+         </td>
       </tr>
       @empty
          <p>Data empty</p>
@@ -39,5 +81,6 @@
       <p>Date empty</p>
    @endforelse --}}
 
+   <a href="{{ route('customers.trash') }}">Lihat sampah</a>
 </body>
 </html>

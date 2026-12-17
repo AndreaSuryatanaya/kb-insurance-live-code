@@ -7,10 +7,14 @@ use App\Http\Requests\StoreCustomerRequest;
 use App\Http\Requests\UpdateCustomerRequest;
 use App\Models\Category;
 use App\Models\Customer;
+use App\Services\CustomerService;
 use Illuminate\Http\Request;
 
 class CustomerController extends Controller
 {
+    public function __construct(private CustomerService $customerService) {}
+
+
     /**
      * Display a listing of the resource.
      */
@@ -69,11 +73,11 @@ class CustomerController extends Controller
      */
     public function store(StoreCustomerRequest $request)
     {
-        Customer::create($request->validated());
+        $this->customerService->create($request->validated());
 
         return redirect()
             ->route('customers.index')
-            ->with('success', 'Created Customer Succesfully');
+            ->with('success', 'Customer berhasil ditambahkan.');
     }
 
     /**
@@ -103,7 +107,9 @@ class CustomerController extends Controller
     public function update(UpdateCustomerRequest $request, string $id)
     {
         $customer = Customer::findOrFail($id);
-        $customer->update($request->validated());
+
+        // $customer->update($request->validated());
+        $this->customerService->update($customer, $request->validated());
 
         return redirect()
             ->route('customers.index')
@@ -116,7 +122,9 @@ class CustomerController extends Controller
     public function destroy(string $id)
     {
         $customer = Customer::findOrFail($id);
-        $customer->delete();
+        // $customer->delete();
+
+        $this->customerService->delete($customer);
 
         return redirect()
             ->route('customers.index')
@@ -136,7 +144,8 @@ class CustomerController extends Controller
     public function restore(string $id)
     {
         $customer = Customer::onlyTrashed()->findOrFail($id);
-        $customer->restore();
+        // $customer->restore();
+        $this->customerService->restore($customer);
 
         return redirect()
             ->route('customers.trash')

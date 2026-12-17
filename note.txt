@@ -11,3 +11,13 @@ php artisan make:class Services/CustomerService
 
 php artisan make:interface Repositories/CustomerRepositoryInterface
 php artisan make:class Repositories/EloquentCustomerRepository
+
+
+composer require laravel/breeze --dev
+php artisan breeze:install blade
+npm install
+npm run build
+php artisan migrate
+
+andv@gmail.com
+password123

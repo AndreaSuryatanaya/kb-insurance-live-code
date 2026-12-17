@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Models\Customer;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 
 interface CustomerRepositoryInterface
@@ -16,7 +17,7 @@ interface CustomerRepositoryInterface
     public function restore(Customer $customer): void;
 
     // Di dalam interface:
-    public function all(array $filters): Collection;
+    public function all(array $filters): LengthAwarePaginator;
 
     public function trashed(): Collection;
 

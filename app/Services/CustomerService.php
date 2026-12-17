@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Customer;
 use App\Repositories\CustomerRepositoryInterface;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 
 class CustomerService
@@ -14,7 +15,7 @@ class CustomerService
     ) {}
 
     // Di dalam class:
-    public function all(array $filters): Collection
+    public function all(array $filters): LengthAwarePaginator
     {
         return $this->customers->all($filters);
     }

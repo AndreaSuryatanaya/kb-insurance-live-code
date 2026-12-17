@@ -8,3 +8,6 @@ php artisan make:migration add_category_id_to_customers_table --table=customers
 php artisan make:migration create_categories_table --create=categories
 
 php artisan make:class Services/CustomerService
+
+php artisan make:interface Repositories/CustomerRepositoryInterface
+php artisan make:class Repositories/EloquentCustomerRepository

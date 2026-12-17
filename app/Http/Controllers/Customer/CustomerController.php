@@ -53,7 +53,9 @@ class CustomerController extends Controller
         // }
 
         // $customers = $query->get();
-        $customers = $this->customerService->all($filters);
+        $customers = $this->customerService
+            ->all($filters)
+            ->withQueryString();
         $categories = Category::orderBy('name')->get();
 
         return view('customers.index', compact('customers', 'categories'));

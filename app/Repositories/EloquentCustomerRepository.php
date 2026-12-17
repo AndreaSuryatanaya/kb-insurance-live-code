@@ -3,12 +3,13 @@
 namespace App\Repositories;
 
 use App\Models\Customer;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 
 class EloquentCustomerRepository implements CustomerRepositoryInterface
 {
     // Di dalam class:
-    public function all(array $filters): Collection
+    public function all(array $filters): LengthAwarePaginator
     {
         $query = Customer::with('category:id,name')->latest();
 
@@ -23,7 +24,7 @@ class EloquentCustomerRepository implements CustomerRepositoryInterface
             $query->where('category_id', $categoryId);
         }
 
-        return $query->get();
+        return $query->paginate(10);
     }
 
     public function trashed(): Collection

@@ -48,10 +48,10 @@
       </tr>
       @forelse ($customers as $customer )
       <tr>
-         <td>{{ $loop->iteration }}</td>
-         <td>{{ $customer['name'] }}</td>
+         <td>{{ $customers->firstItem() + $loop->index }}</td>
+         <td>{{ $customer->name }}</td>
          <td>{{ $customer->address}}</td>
-         <td>{{ $customer['category']['name'] }}</td>
+         <td>{{ $customer->category?->name ?? '-' }}</td>
          <td> 
             <a href="{{ route('customers.show', $customer->id) }}">
             Detail
@@ -74,6 +74,18 @@
       @endforelse
      
    </table>
+
+   <div>
+    @if ($customers->previousPageUrl())
+        <a href="{{ $customers->previousPageUrl() }}">← Sebelumnya</a>
+    @endif
+
+    <span>Halaman {{ $customers->currentPage() }} dari {{ $customers->lastPage() }}</span>
+
+    @if ($customers->nextPageUrl())
+        <a href="{{ $customers->nextPageUrl() }}">Berikutnya →</a>
+    @endif
+</div>
 
    {{-- @forelse ($customers as $customer)
       <p>{{ $customer['name'] }}</p>

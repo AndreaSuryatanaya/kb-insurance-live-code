@@ -20,8 +20,8 @@
       <tr>
          <td>{{ $customer->id }}</td>
          <td>{{ $customer['name'] }}</td>
-         <td>{{ $customer->address s}}</td>
-         <td>{{ $customer['category']['name'] }}</td>
+         <td>{{ $customer->address}}</td>
+         <td>{{ $customer->category?->name }}</td>
          <td> <a href="{{ route('customers.show', $customer->id) }}">
             Detail
          </a>

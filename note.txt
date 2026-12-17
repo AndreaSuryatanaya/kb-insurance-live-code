@@ -21,3 +21,42 @@ php artisan migrate
 
 andv@gmail.com
 password123
+
+bila@gmail.com
+qwerty123
+
+php artisan make:model Role -m
+php artisan make:migration create_role_user_table
+
+php artisan db:seed --class=RoleSeeder
+
+
+$user = \App\Models\User::where('email', 'bila@gmail.com')->firstOrFail();
+
+$role = \App\Models\Role::where('name', 'admin')->firstOrFail();
+
+$user->roles()->syncWithoutDetaching([$role->id]);
+
+$user->hasAnyRole('admin'); // Hasilnya true
+
+brew install mailpit
+brew services start mailpit
+
+
+sql ui di window
+py -m venv "$env:TEMP\sqlite-ui"
+& "$env:TEMP\sqlite-ui\Scripts\python.exe" -m pip install sqlite-web
+& "$env:TEMP\sqlite-ui\Scripts\sqlite_web.exe" --read-only "database\database.sqlite"
+
+sql ui di mac
+python3 -m venv /tmp/sqlite-ui
+/tmp/sqlite-ui/bin/pip install sqlite-web
+/tmp/sqlite-ui/bin/sqlite_web --read-only database/database.sqlite
+
+update ro to admin
+$user = \App\Models\User::where('email', 'bila@gmail.com')->firstOrFail();
+$admin = \App\Models\Role::where('name', 'admin')->firstOrFail();
+
+$user->roles()->sync([$admin->id]);
+
+$user->roles()->pluck('name');

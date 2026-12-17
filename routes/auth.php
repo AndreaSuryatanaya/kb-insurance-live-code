@@ -70,9 +70,11 @@ Route::middleware('auth')->group(function () {
             ->name('customers.store');
 
         Route::get('/customers/trash', [CustomerController::class, 'trash'])
+            ->middleware('role:admin')
             ->name('customers.trash');
 
         Route::patch('/customers/{id}/restore', [CustomerController::class, 'restore'])
+            ->middleware('role:admin')
             ->name('customers.restore');
 
         Route::get('/customers/{id}/edit', [CustomerController::class, 'edit'])

@@ -49,9 +49,9 @@
       @forelse ($customers as $customer )
       <tr>
          <td>{{ $loop->iteration }}</td>
-         <td>{{ $customer['name'] }}</td>
+         <td>{{ $customer->name }}</td>
          <td>{{ $customer->address}}</td>
-         <td>{{ $customer['category']['name'] }}</td>
+         <td>{{ $customer->category?->name ?? 'No Category' }}</td>
          <td> 
             <a href="{{ route('customers.show', $customer->id) }}">
             Detail

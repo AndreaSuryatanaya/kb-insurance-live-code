@@ -33,14 +33,19 @@ class StoreCustomerRequest extends FormRequest
         ];
     }
 
-    // #[Override]
-    // public function messages(): array
-    // {
-    //     return [
-    //         'name.required' => 'Nama wajib diisi.',
-    //         'age.between' => 'Umur harus antara 17 sampai 100 tahun.',
-    //         'email.email' => 'Format email tidak valid.',
-    //         'category_id.exists' => 'Kategori tidak ditemukan.',
-    //     ];
-    // }
+    #[Override]
+    public function messages(): array
+    {
+        return [
+            'name.required' => 'Nama Customer wajib diisi.',
+            'name.max' => 'Nama Customer maksimal 255 karakter.',
+            'age.required' => 'Umur wajib diisi.',
+            'age.integer' => 'Umur harus berupa angka bulat.',
+            'age.between' => 'Umur harus antara 17 sampai 100 tahun.',
+            'address.required' => 'Alamat wajib diisi.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'category_id.exists' => 'Kategori yang dipilih tidak tersedia.',
+        ];
+    }
 }

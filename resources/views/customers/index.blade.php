@@ -77,13 +77,13 @@
 
    <div>
     @if ($customers->previousPageUrl())
-        <a href="{{ $customers->previousPageUrl() }}">← Sebelumnya</a>
+        <a href="{{ $customers->previousPageUrl() }}">Sebelumnya</a>
     @endif
 
     <span>Halaman {{ $customers->currentPage() }} dari {{ $customers->lastPage() }}</span>
 
     @if ($customers->nextPageUrl())
-        <a href="{{ $customers->nextPageUrl() }}">Berikutnya →</a>
+        <a href="{{ $customers->nextPageUrl() }}">Berikutnya</a>
     @endif
 </div>
 
